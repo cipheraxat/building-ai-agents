@@ -1,6 +1,6 @@
 # 14 Skills for Building Production-Ready AI Agents
 
-A hands-on curriculum. Skills 1–7 are the original foundation. Skills 8–10 cover what became table-stakes in 2025–2026 (open agent protocols, tiered memory, cost/latency). Skills 11–14 cover the medium- and lower-priority topics that separate a working agent from a *deployable* one: lifecycle management, governance & compliance, advanced guardrails, and multimodal/voice. Read each section, then run the matching Python and Java files in [lessons/python/](python/) and [lessons/java/](java/). The two languages teach the *same* idea with the *same* code shape so you can compare line-for-line.
+A hands-on curriculum. Skills 1–7 are the original foundation. Skills 8–10 cover what became table-stakes in 2025–2026 (open agent protocols, tiered memory, cost/latency). Skills 11–14 cover the medium- and lower-priority topics that separate a working agent from a *deployable* one: lifecycle management, governance & compliance, advanced guardrails, and multimodal/voice. Read each section, then run the matching Python and Java files in [lessons/python/](lessons/python/) and [lessons/java/](lessons/java/). The two languages teach the *same* idea with the *same* code shape so you can compare line-for-line.
 
 How to use:
 1. Read the **Concept** + **Mental Model**.
@@ -22,7 +22,7 @@ An agent is not "a prompt". It is an **orchestrator** that routes between an LLM
 - **Sub-agents have isolated context.** They return one result; their scratch work never pollutes the planner.
 - **Bound the loop.** Always set a max-steps budget.
 
-Files: [skill_1_system_design.py](python/skill_1_system_design.py) · [Skill1SystemDesign.java](java/Skill1SystemDesign.java)
+Files: [skill_1_system_design.py](lessons/python/skill_1_system_design.py) · [Skill1SystemDesign.java](lessons/java/Skill1SystemDesign.java)
 
 ### Exercises
 1. Add a third tool (`get_time`) and have the planner call it before answering.
@@ -57,7 +57,7 @@ LLMs hallucinate arguments. The cure is a **strict, declarative schema** on ever
 - Errors are **values**, not exceptions across the agent boundary.
 - The schema *is* the tool definition you give the LLM.
 
-Files: [skill_2_tool_contracts.py](python/skill_2_tool_contracts.py) · [Skill2ToolContracts.java](java/Skill2ToolContracts.java)
+Files: [skill_2_tool_contracts.py](lessons/python/skill_2_tool_contracts.py) · [Skill2ToolContracts.java](lessons/java/Skill2ToolContracts.java)
 
 ### Exercises
 1. Add a `return_date` field; require `return_date > date`.
@@ -91,7 +91,7 @@ Don't just "stuff the prompt". Build a pipeline: **chunk → embed → store →
 - For exact terms (SKUs, error codes) combine vectors with BM25 (hybrid search).
 - Always cite sources back to the user — and include them in the prompt.
 
-Files: [skill_3_retrieval.py](python/skill_3_retrieval.py) · [Skill3Retrieval.java](java/Skill3Retrieval.java)
+Files: [skill_3_retrieval.py](lessons/python/skill_3_retrieval.py) · [Skill3Retrieval.java](lessons/java/Skill3Retrieval.java)
 
 ### Exercises
 1. Sweep chunk sizes (20, 40, 80) and observe which docs surface for the same query.
@@ -125,7 +125,7 @@ External services fail. The agent must **retry transient errors, time out slow o
 - **Circuit breaker**: when a dependency is down, stop calling it for a cool-off; let it recover.
 - Idempotency keys on writes.
 
-Files: [skill_4_reliability.py](python/skill_4_reliability.py) · [Skill4Reliability.java](java/Skill4Reliability.java)
+Files: [skill_4_reliability.py](lessons/python/skill_4_reliability.py) · [Skill4Reliability.java](lessons/java/Skill4Reliability.java)
 
 ### Exercises
 1. Lower the breaker threshold to 1 — observe how aggressively it opens.
@@ -159,7 +159,7 @@ Treat any text the LLM didn't write as **untrusted input**. Defend against promp
 - **Output filter**: scrub PII / secrets before display or logs.
 - **Kill switch**: a single flag to disable risky tools fleet-wide.
 
-Files: [skill_5_security.py](python/skill_5_security.py) · [Skill5Security.java](java/Skill5Security.java)
+Files: [skill_5_security.py](lessons/python/skill_5_security.py) · [Skill5Security.java](lessons/java/Skill5Security.java)
 
 ### Exercises
 1. Add a new injection pattern (e.g., "disregard the rules above") and verify the flag triggers.
@@ -193,7 +193,7 @@ You cannot improve what you cannot measure. **Observability** answers "what happ
 - Eval set = inputs + grader. Start with deterministic graders (contains/regex), graduate to LLM-as-judge when needed.
 - CI runs eval on every PR; regressions block merge.
 
-Files: [skill_6_observability.py](python/skill_6_observability.py) · [Skill6Observability.java](java/Skill6Observability.java)
+Files: [skill_6_observability.py](lessons/python/skill_6_observability.py) · [Skill6Observability.java](lessons/java/Skill6Observability.java)
 
 ### Exercises
 1. Add token-cost attributes and print total $ per request.
@@ -227,7 +227,7 @@ A correct agent that users don't trust is a failed product. Build for **trust**:
 - Sources next to claims, not in a footer.
 - Show "about to do" actions with a cancel option; never silent execution.
 
-Files: [skill_7_product_thinking.py](python/skill_7_product_thinking.py) · [Skill7ProductThinking.java](java/Skill7ProductThinking.java)
+Files: [skill_7_product_thinking.py](lessons/python/skill_7_product_thinking.py) · [Skill7ProductThinking.java](lessons/java/Skill7ProductThinking.java)
 
 ### Exercises
 1. Add a "billing" topic to `HIGH_RISK_TOPICS` and verify it escalates.
@@ -263,7 +263,7 @@ Production agents in 2026 communicate over **standard protocols** — the **Mode
 - MCP server exposes `tools`, `resources`, `prompts`. Same RPCs across all clients.
 - Sub-agents return ONE structured result; their scratchpad stays internal.
 
-Files: [skill_8_multi_agent_mcp.py](python/skill_8_multi_agent_mcp.py) · [Skill8MultiAgentMcp.java](java/Skill8MultiAgentMcp.java)
+Files: [skill_8_multi_agent_mcp.py](lessons/python/skill_8_multi_agent_mcp.py) · [Skill8MultiAgentMcp.java](lessons/java/Skill8MultiAgentMcp.java)
 
 ### Exercises
 1. Add a third MCP tool (`critic`) that reviews the writer's output before returning.
@@ -302,7 +302,7 @@ Split "what the agent knows" into **four tiers** — working, episodic, semantic
 - Two background jobs: **consolidation** (episodic → semantic) and **reflection** (episodic → procedural).
 - Build `forget(user_id)` and `export(user_id)` FIRST — retro-fit is a nightmare.
 
-Files: [skill_9_memory_architecture.py](python/skill_9_memory_architecture.py) · [Skill9MemoryArchitecture.java](java/Skill9MemoryArchitecture.java)
+Files: [skill_9_memory_architecture.py](lessons/python/skill_9_memory_architecture.py) · [Skill9MemoryArchitecture.java](lessons/java/Skill9MemoryArchitecture.java)
 
 ### Exercises
 1. Add a contradiction ("I prefer imperial units" after metric) and watch semantic upsert resolve it.
@@ -343,7 +343,7 @@ Treat tokens, dollars, and milliseconds as **first-class SLOs** — enforced by 
 - Budgets enforced in the request path, not in dashboards. Fail closed.
 - Run independent tool calls in parallel (`asyncio.gather` / virtual threads).
 
-Files: [skill_10_cost_latency.py](python/skill_10_cost_latency.py) · [Skill10CostLatency.java](java/Skill10CostLatency.java)
+Files: [skill_10_cost_latency.py](lessons/python/skill_10_cost_latency.py) · [Skill10CostLatency.java](lessons/java/Skill10CostLatency.java)
 
 ### Exercises
 1. Lower `BudgetGuard.max_usd` to `0.0001` and observe `BudgetExceeded` thrown mid-run.
@@ -384,7 +384,7 @@ A prompt change is a production deploy. **Pin every artifact** — prompt versio
 - **Sticky canary.** Same `user_id` always lands on the same release; no flip-flop UX.
 - **Rollback is one config flip**, not a deploy.
 
-Files: [skill_11_deployment_lifecycle.py](python/skill_11_deployment_lifecycle.py) · [Skill11DeploymentLifecycle.java](java/Skill11DeploymentLifecycle.java)
+Files: [skill_11_deployment_lifecycle.py](lessons/python/skill_11_deployment_lifecycle.py) · [Skill11DeploymentLifecycle.java](lessons/java/Skill11DeploymentLifecycle.java)
 
 ### Exercises
 1. Add a **shadow** mode: route 100% of traffic to `stable` but also send a copy to `candidate` and log a side-by-side diff.
@@ -421,7 +421,7 @@ Governance turns "we're trying to be safe" into a paper trail: classified risk, 
 - **HIGH-risk = human-in-loop + appeal URL.**
 - **One model card per dependency model**, reviewed for *your* use of it.
 
-Files: [skill_12_governance_compliance.py](python/skill_12_governance_compliance.py) · [Skill12GovernanceCompliance.java](java/Skill12GovernanceCompliance.java)
+Files: [skill_12_governance_compliance.py](lessons/python/skill_12_governance_compliance.py) · [Skill12GovernanceCompliance.java](lessons/java/Skill12GovernanceCompliance.java)
 
 ### Exercises
 1. Add a `forget_user(user_hash)` method that *appends a tombstone entry* (you cannot delete from a hash chain) and verifies subsequent reads exclude the tombstoned user.
@@ -459,7 +459,7 @@ Guardrails are **programmable filters** wrapping every LLM call: input guards (j
 - **First non-ALLOW wins.** Chains short-circuit on BLOCK/ESCALATE; REWRITE flows forward to the next guard.
 - **Stateful guards need a shared store** (Redis/Bucket4j) — otherwise one pod enforces, others don't.
 
-Files: [skill_13_advanced_guardrails.py](python/skill_13_advanced_guardrails.py) · [Skill13AdvancedGuardrails.java](java/Skill13AdvancedGuardrails.java)
+Files: [skill_13_advanced_guardrails.py](lessons/python/skill_13_advanced_guardrails.py) · [Skill13AdvancedGuardrails.java](lessons/java/Skill13AdvancedGuardrails.java)
 
 ### Exercises
 1. Add a `LengthGuard` that BLOCKs input >4 KB or output >32 KB.
@@ -498,7 +498,7 @@ Voice and vision agents are **concurrent and streaming**, which forces architect
 - **Vision answers cite regions** (bounding boxes) or refuse.
 - **Voice round-trip target: <800 ms p95.**
 
-Files: [skill_14_multimodal_voice.py](python/skill_14_multimodal_voice.py) · [Skill14MultimodalVoice.java](java/Skill14MultimodalVoice.java)
+Files: [skill_14_multimodal_voice.py](lessons/python/skill_14_multimodal_voice.py) · [Skill14MultimodalVoice.java](lessons/java/Skill14MultimodalVoice.java)
 
 ### Exercises
 1. Tune the VAD: simulate a frame stream and find the `silence_ms` that minimizes false end-of-turns on natural pauses.
